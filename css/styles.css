@@ -1,0 +1,477 @@
+:root {
+    --bg-dark: #0a0e17;
+    --accent-blue: #0088ff;
+    --accent-purple: #8800ff;
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body.locked {
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Typography */
+h1 { font-size: 4rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+h2 { font-size: 2.5rem; font-weight: 600; margin-bottom: 1.5rem; text-align: center;}
+h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+p { color: var(--text-muted); margin-bottom: 1rem; }
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 14, 23, 0.95);
+    backdrop-filter: blur(15px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+.modal-content {
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    padding: 3rem;
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+/* Notes Modal Specific */
+.notes-panel {
+    max-width: 800px;
+    max-height: 85vh;
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+.notes-header h2 {
+    margin-bottom: 0;
+    font-size: 2rem;
+    text-align: left;
+}
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+}
+.close-btn:hover {
+    color: #ff4757;
+}
+.notes-body {
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+.notes-body::-webkit-scrollbar {
+    width: 8px;
+}
+.notes-body::-webkit-scrollbar-thumb {
+    background-color: var(--glass-border);
+    border-radius: 4px;
+}
+.notes-body h3 {
+    color: var(--accent-blue);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+.notes-body ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+}
+.notes-body li {
+    margin-bottom: 0.5rem;
+}
+
+/* Input Fields */
+.name-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    margin-top: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+.name-input:focus {
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Form Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    font-weight: 600;
+    color: var(--accent-blue);
+    margin-bottom: 0.3rem;
+    margin-left: 0.5rem;
+}
+
+/* User Greeting */
+.user-greeting {
+    font-weight: 600;
+    color: var(--text-main);
+    background: rgba(0, 136, 255, 0.1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 136, 255, 0.2);
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, opacity 0.3s;
+}
+.whatsapp-btn:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-icon {
+    width: 38px;
+    height: 38px;
+}
+body.locked .whatsapp-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(10, 14, 23, 0.8);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+    transition: transform 0.5s ease;
+}
+body.locked .navbar {
+    transform: translateY(-100%);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.logo span {
+    color: var(--accent-blue);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent-blue);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 0 5%;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../assets/hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(10,14,23,0.3) 0%, var(--bg-dark) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.hero-content h1 {
+    background: linear-gradient(135deg, #00c6ff, #8800ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(136, 0, 255, 0.4);
+}
+
+.btn-download {
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-download:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 136, 255, 0.2);
+}
+
+.btn-notes {
+    background: rgba(0, 136, 255, 0.15);
+    color: #00c6ff;
+    border-color: rgba(0, 136, 255, 0.4);
+}
+
+.mt-4 { margin-top: 1.2rem; }
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 5% 5rem;
+}
+
+.section {
+    margin-bottom: 7rem;
+}
+
+.section > p {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 3rem auto;
+    font-size: 1.1rem;
+}
+
+/* Glass Panels & Cards */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3.5rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.full-book-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.4);
+    padding: 2.5rem;
+    border-radius: 16px;
+    flex-wrap: wrap;
+    gap: 2rem;
+    transition: border-color 0.3s;
+    border: 1px solid transparent;
+}
+
+.full-book-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #00c6ff, #8800ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card-info {
+    flex-grow: 1;
+}
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Chapter Card Actions */
+.chapter-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.chapter-actions button {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.7rem;
+    font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2.5rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    background: rgba(10, 14, 23, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.2rem; }
+    .glass-panel { padding: 2rem; }
+    .full-book-card { flex-direction: column; text-align: center; }
+    .card-info { margin-bottom: 1rem; }
+}
+
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .user-greeting { display: none; }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2.4rem; }
+    .hero-content { padding-top: 4rem; }
+    .grid { grid-template-columns: 1fr; }
+    .notes-panel { padding: 1.5rem; }
+}
